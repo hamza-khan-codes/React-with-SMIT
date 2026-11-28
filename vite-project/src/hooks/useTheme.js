@@ -7,3 +7,4 @@ export const useTheme = () => {
 
     return themeContext
 }
+
