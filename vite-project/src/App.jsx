@@ -1,7 +1,14 @@
-import React from 'react'
+import Form from "./componets/materIalUI/Form";
+import UI from "./componets/materIalUI/UI";
+import Profile from "./componets/Profile";
 
 export default function App() {
   return (
-    <div></div>
+    <div>
+      App
+      {/* <UI />
+      <Form/> */}
+      <Profile children={ "lja;lj"} />
+    </div>
   )
 }
