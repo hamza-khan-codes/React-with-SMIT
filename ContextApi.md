@@ -112,12 +112,62 @@ const { user, login, logout } = useContext(AuthContext);
 
 
 You write:
+
 ```js 
 
 const { user, login, logout } = useAuth();
 
 ```
 
-
 It also protects developers from accidentally using the context outside its provider.
+
+5. Provide Context globally
+
+App.jsx
+
+```jsx
+
+import { AuthProvider } from "./context/AuthContext";
+
+function App() {
+    return (
+        <AuthProvider>
+            <MainApp />
+        </AuthProvider>
+    );
+}
+
+export default App;
+
+```
+
+6. Consume Context anywhere
+For example, your Navbar:
+
+```jsx
+
+import { useAuth } from "../hooks/useAuth";
+
+const Navbar = () => {
+    const { user, logout } = useAuth();
+
+    return (
+        <nav>
+            {user ? (
+                <>
+                    <span>{user.firstName}</span>
+                    <button onClick={logout}>
+                        Logout
+                    </button>
+                </>
+            ) : (
+                <span>Login</span>
+            )}
+        </nav>
+    );
+};
+
+export default Navbar;
+
+```
 
